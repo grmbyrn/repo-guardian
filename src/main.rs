@@ -1,3 +1,4 @@
+use chrono::Local;
 use clap::{Parser, Subcommand};
 use std::fs;
 use std::path::Path;
@@ -69,8 +70,40 @@ fn init_project(target_path: &str) -> anyhow::Result<()> {
     Ok(())
 }
 
-fn create_log_entry(_message: Option<&str>) -> anyhow::Result<()> {
-    // Placeholder for now - will be implemented in Phase 4
-    println!("📝 Log command will be implemented in Phase 4");
+fn create_log_entry(message: Option<&str>) -> anyhow::Result<()> {
+    let now = Local::now();
+    let date_str = now.format("%Y-%m-%d").to_string();
+    let timestamp = now.format("%H:%M:%S").to_string();
+
+    // Ensure the logs directory exists
+    let logs_dir = Path::new("logs");
+    if !logs_dir.exists() {
+        fs::create_dir_all(logs_dir)?;
+    }
+
+    let log_file_path = logs_dir.join(format!("{}.md", date_str));
+
+    let entry = match message {
+        Some(msg) => format!("## [{}] Entry\n\n{}\n\n", timestamp, msg),
+        None => format!("## [{}] Entry\n\n_No message provided_\n\n", timestamp),
+    };
+
+    // Handle file creation or appending
+    let new_content = if !log_file_path.exists() {
+        let header = format!("# Daily Log - {}\n\n", date_str);
+        format!("{}{}", header, entry)
+    } else {
+        let existing_content = fs::read_to_string(&log_file_path)?;
+        format!("{}{}", existing_content, entry)
+    };
+
+    fs::write(&log_file_path, new_content)?;
+
+    println!("📝 Log entry added to: {}", log_file_path.display());
+    if let Some(msg) = message {
+        println!("💬 Message: {}", msg);
+    }
+    println!("⏰ Timestamp: {}", timestamp);
+
     Ok(())
 }
