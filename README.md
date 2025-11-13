@@ -20,11 +20,13 @@ cargo install --path .
 ## Usage
 
 ### Initialize project documentation
+
 ```bash
 repo-guardian init
 ```
 
 ### Create daily progress log
+
 ```bash
 repo-guardian log
 ```
@@ -41,6 +43,7 @@ docs/
 ## Development
 
 Built with:
+
 - Rust 🦀
 - Clap (CLI framework)
 - Chrono (date/time handling)
