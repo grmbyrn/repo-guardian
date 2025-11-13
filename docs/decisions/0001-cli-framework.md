@@ -1,8 +1,7 @@
 # ADR 0001: Choice of CLI Framework
 
 ## Status
-
-Proposed
+Accepted
 
 ## Context
 
@@ -48,21 +47,29 @@ We choose **Clap v4** with derive macros for the following reasons:
 
 **Positive:**
 
+**Positive:**
 - Faster development of CLI interface
 - Consistent, professional user experience
 - Easy to add new commands in the future
 - Automatic documentation generation
+- Type-safe argument parsing
 
 **Negative:**
-
 - Additional compile time
 - Learning curve for team members unfamiliar with Clap
+- Binary size increase (though minimal for our use case)
+
+## Implementation Results
+Successfully implemented:
+- Main CLI structure with subcommands
+- `init` command with optional path parameter
+- `log` command placeholder
+- Automatic help generation
+- Version information
 
 ## Alternatives Rejected
-
 - Manual parsing: Too much boilerplate code
 - StructOpt: Superseded by Clap v4
 
 ## Date
-
 2025-11-13
