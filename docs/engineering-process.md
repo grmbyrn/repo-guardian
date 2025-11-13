@@ -22,7 +22,7 @@ ADRs are stored in `docs/decisions/` with sequential numbering (e.g., `0001-cli-
 
 ### Daily Logs
 
-Daily progress is tracked in `docs/progress/` using date-based filenames (e.g., `2025-11-13.md`).
+Daily progress is tracked in `docs/progress/` using date-based filenames (e.g., `2025-11-12.md`).
 
 Each log entry should include:
 
